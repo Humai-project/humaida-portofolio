@@ -1,0 +1,20 @@
+{# Portrait editorial. variant: "hero" (Home, latar biru) atau "side" (About, rose gold).
+   Berkas dan titik fokus diatur di data/profile.py (PROFILE["portraits"]).
+   Jika berkas belum ada, tampil bingkai pengganti yang rapi. #}
+{% macro portrait(variant="hero", eager=False) %}
+{% set p = portraits[variant] %}
+<figure class="portrait portrait--{{ variant }}">
+  <div class="portrait__frame">
+    {% if p.exists %}
+    <img src="{{ url_for('static', filename=p.file) }}" alt="{{ p.alt }}"
+         width="800" height="1000" style="object-position: {{ p.focus }}"
+         loading="{{ 'eager' if eager else 'lazy' }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async">
+    {% else %}
+    <div class="portrait__empty" role="img" aria-label="Tempat potret Humaida Athifah. Foto akan ditambahkan.">
+      <span class="portrait__mark" aria-hidden="true">Potret</span>
+      <span class="portrait__monogram" aria-hidden="true">H<i>A</i></span>
+    </div>
+    {% endif %}
+  </div>
+</figure>
+{% endmacro %}

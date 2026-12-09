@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import data_link, media %}
+{% block title %}Projects · {{ site.title }}{% endblock %}
+{% block description %}Proyek Humaida Athifah: AI dan machine learning, web, aplikasi mobile dan desktop, IoT, jaringan, serta HajiCare, gagasan inovasi pemenang OASE III PTKIN 2026.{% endblock %}
+{% block content %}
+
+  <section class="wrap page-head">
+    <div class="page-head__grid" data-enter>
+      <p class="label label--swatch sw-sage page-head__label">Projects</p>
+      <h1 class="page-head__title">Hal-hal yang saya <em class="mk mk--sage mk--name">bangun</em> dan coba.</h1>
+      <p class="lead page-head__lead">Dari eksperimen machine learning sampai prototype IoT. Status tiap proyek ditulis apa adanya: ada yang penelitian, ada prototype, dan HajiCare adalah gagasan yang diajukan di lomba.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {# Filter: tanpa JavaScript semua proyek tetap tampil. #}
+    <div class="filter" role="group" aria-label="Filter kategori proyek" data-filter hidden>
+      <button type="button" class="filter__btn" aria-pressed="true" data-filter-value="all">Semua <span class="filter__count">{{ projects | length }}</span></button>
+      {% for c in categories %}
+      <button type="button" class="filter__btn c-{{ category_colors[c] }}" aria-pressed="false" data-filter-value="{{ c }}">{{ c }} <span class="filter__count">{{ projects | selectattr('category', 'equalto', c) | list | length }}</span></button>
+      {% endfor %}
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+    <ol class="project-feed">
+      {% for p in projects %}
+      <li class="project c-{{ p.color }}{% if p.feature %} project--feature{% endif %}" id="{{ p.slug }}" data-category="{{ p.category }}">
+        <article class="project__grid" data-reveal>
+          <div class="project__text">
+            <p class="label label--swatch project__kind sw-{{ p.color }}">{{ p.category }} · {{ p.kind }}</p>
+            <h2 class="project__name">{{ p.name }}</h2>
+            {% if p.status %}<p class="project__status"><span class="mk mk--{{ p.color }}">{{ p.status }}</span></p>{% endif %}
+            {% if p.period %}<p class="label project__period">{{ p.period }}</p>{% endif %}
+            <p class="project__summary">{{ p.summary }}</p>
+            <p class="project__desc">{{ p.description }}</p>
+
+            {% if p.pillars %}
+            <div class="pillars">
+              {% for pillar in p.pillars %}
+              <div class="pillar">
+                <h3 class="pillar__title">{{ pillar.title }}</h3>
+                <ul>{% for i in pillar['items'] %}<li>{{ i }}</li>{% endfor %}</ul>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if p.tech %}
+            <p class="label project__tech-label">Teknologi</p>
+            <p class="project__tech">{{ p.tech | join(' · ') }}</p>
+            {% endif %}
+
+            <div class="project__links">
+              {% if p.repo %}
+              <a href="{{ p.repo }}" class="btn" target="_blank" rel="noopener noreferrer">Lihat Repository <span aria-hidden="true">↗</span><span class="sr-only">(GitHub, tab baru)</span></a>
+              {% endif %}
+              {% for l in p.links %}{{ data_link(l) }}{% endfor %}
+            </div>
+          </div>
+
+          {% if p.photos %}
+          <div class="project__media gallery gallery--{{ p.photos | length }}">
+            {% for ph in p.photos %}{{ media(ph, p.slug, sizes="(min-width: 64rem) 32rem, 90vw") }}{% endfor %}
+          </div>
+          {% endif %}
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+
+{% endblock %}

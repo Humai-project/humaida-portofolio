@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import icon %}
+{% block title %}Contact · {{ site.title }}{% endblock %}
+{% block description %}Hubungi Humaida Athifah lewat email, GitHub, LinkedIn, ResearchGate, atau GARUDA.{% endblock %}
+{% block content %}
+
+  <section class="wrap page-head">
+    <div class="page-head__grid" data-enter>
+      <p class="label label--swatch sw-rose page-head__label">Contact</p>
+      <h1 class="page-head__title">Mari <em class="mk mk--rose mk--name">berbincang</em>.</h1>
+      <p class="lead page-head__lead">Untuk pertanyaan, diskusi riset, atau kolaborasi, email adalah jalur paling langsung. Profil lainnya ada di bawah.</p>
+    </div>
+  </section>
+
+  <section class="wrap contact" aria-labelledby="kontak-judul">
+    <h2 id="kontak-judul" class="sr-only">Daftar kontak</h2>
+    <ul class="contact-list">
+      {% for c in contacts %}
+      <li class="contact-row" data-reveal style="--i: {{ loop.index0 }}">
+        <span class="contact-row__icon">{{ icon(c.icon, c.label[:1]) }}</span>
+        <div class="contact-row__main">
+          <h3 class="contact-row__name">{{ c.label }}</h3>
+          <p class="contact-row__note">{{ c.note }}</p>
+        </div>
+        <div class="contact-row__action">
+          <a href="{{ c.href }}" class="link-line"{% if c.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <span class="contact-row__display">{{ c.display }}</span>
+            <span aria-hidden="true">{{ '↗' if c.external else '→' }}</span>
+            {% if c.external %}<span class="sr-only">(terbuka di tab baru)</span>{% endif %}
+          </a>
+          {% if c.label == 'Email' %}
+          <button type="button" class="copy-btn label" data-copy="{{ c.display }}" hidden>Salin email</button>
+          <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Halaman tidak ditemukan · {{ site.title }}{% endblock %}
+{% block content %}
+<section class="wrap notfound">
+  <p class="label label--swatch sw-rose">404</p>
+  <h1 class="notfound__title"><em class="mk mk--rose mk--name">Halaman</em> ini tidak ada.</h1>
+  <p class="lead notfound__body">Alamatnya mungkin salah ketik, atau halamannya sudah berpindah. Dari sini, semua halaman yang ada bisa dijangkau.</p>
+  <ul class="notfound__links">
+    {% for item in nav %}
+    <li><a href="{{ url_for(item.endpoint) }}" class="link-line">{{ item.label }} <span aria-hidden="true">→</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

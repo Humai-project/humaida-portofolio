@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import data_link, media %}
+{% block title %}Research · {{ site.title }}{% endblock %}
+{% block description %}Riset dan penulisan ilmiah Humaida Athifah: artikel jurnal yang sudah terbit, serta penelitian dan karya tulis yang belum dipublikasikan.{% endblock %}
+{% block content %}
+
+  <section class="wrap page-head">
+    <div class="page-head__grid" data-enter>
+      <p class="label label--swatch sw-blue page-head__label">Research</p>
+      <h1 class="page-head__title">Pertanyaan yang saya <em class="mk mk--blue mk--name">teliti</em>, dan proses menuliskannya.</h1>
+      <p class="lead page-head__lead">Halaman ini memisahkan dua hal dengan sengaja: artikel yang sudah terbit di jurnal, dan penelitian atau karya tulis yang masih belum dipublikasikan.</p>
+    </div>
+  </section>
+
+  {# A. Published Research #}
+  <section class="wrap research-section" aria-labelledby="terbit-judul">
+    <header class="research-section__head">
+      <p class="label label--swatch sw-blue">§ 01 · Published Research</p>
+      <h2 id="terbit-judul" class="h-section">Sudah terbit</h2>
+      <p class="research-section__intro">Artikel jurnal dengan tautan resmi.</p>
+    </header>
+    <ol class="paper-list">
+      {% for p in published %}
+      <li class="paper c-{{ p.color }}">
+        <article class="paper__grid" data-reveal>
+          <div class="paper__text">
+            <p class="label">{{ p.topic }} · {{ p.venue }}</p>
+            <h3 class="paper__title">{{ p.title }}</h3>
+            <p class="paper__meta">{{ p.issue }}</p>
+            <p class="paper__authors">{{ p.authors }}</p>
+            {% if p.indexing %}<p class="paper__index"><span class="mk mk--{{ p.color }}">{{ p.indexing }}</span></p>{% endif %}
+            <p class="paper__summary">{{ p.summary }}</p>
+            <p class="paper__result"><strong>Hasil.</strong> {{ p.result }}</p>
+            <div class="project__links">
+              {% for l in p.links %}
+              <a href="{{ l.href }}" class="btn" target="_blank" rel="noopener noreferrer">{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">(terbuka di tab baru)</span></a>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="paper__cover">{{ media(p.cover, 'paper-' ~ loop.index, sizes="(min-width: 64rem) 26rem, 90vw") }}</div>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {# B. Research & Scientific Writing #}
+  <section class="wrap research-section" aria-labelledby="tulis-judul">
+    <header class="research-section__head">
+      <p class="label label--swatch sw-gold">§ 02 · Research &amp; Scientific Writing</p>
+      <h2 id="tulis-judul" class="h-section">Belum dipublikasikan</h2>
+      <p class="research-section__intro">Penelitian dan karya tulis ilmiah yang belum terbit. Bukan artikel jurnal, dan belum ada nomor DOI atau volume.</p>
+    </header>
+    <ol class="writing-list">
+      {% for w in writings %}
+      <li class="writing c-{{ w.color }}"{% if w.team %} id="maqaitech"{% endif %}>
+        <article class="writing__grid" data-reveal style="--i: {{ loop.index0 }}">
+          <p class="label writing__num">{{ '%02d' % loop.index }}</p>
+          <div class="writing__main">
+            <p class="label">{{ w.kind }} · {{ w.topic }}{% if w.team %} · {{ w.team }}{% endif %}</p>
+            <h3 class="writing__title">{{ w.title }}</h3>
+            <p class="writing__summary">{{ w.summary }}</p>
+            {% if w.method %}<p class="writing__method"><strong>Metode.</strong> {{ w.method }}</p>{% endif %}
+            {% if w.links %}<p class="writing__links">{% for l in w.links %}{{ data_link(l) }}{% endfor %}</p>{% endif %}
+          </div>
+          <p class="label writing__status">Belum dipublikasikan</p>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {# C. Tautan silang #}
+  <section class="wrap research-section research-section--last" aria-labelledby="silang-judul">
+    <header class="research-section__head">
+      <p class="label label--swatch sw-sage">§ 03 · Related</p>
+      <h2 id="silang-judul" class="h-section">Proyek yang berdekatan dengan riset</h2>
+    </header>
+    <ul class="related">
+      {% for r in related %}<li>{{ data_link({'label': r.label, 'href': r.href, 'internal': True}) }}</li>{% endfor %}
+      {% for c in contacts if c.label in ('ResearchGate', 'GARUDA') %}
+      <li>{{ data_link({'label': 'Profil ' ~ c.label, 'href': c.href}) }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{# Makro kecil yang dipakai di banyak halaman. #}
+
+{# Tautan kontak dengan atribut yang benar untuk tautan eksternal. #}
+{% macro contact_link(c) %}
+<a href="{{ c.href }}" class="link-line"{% if c.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+  {{ c.label }}
+  {% if c.external %}<span aria-hidden="true">↗</span><span class="sr-only">(terbuka di tab baru)</span>{% endif %}
+</a>
+{% endmacro %}
+
+{# Tautan dari data: internal (/projects#...) atau eksternal (tab baru). #}
+{% macro data_link(l, cls="link-line") %}
+{% if l.internal %}
+<a href="{{ l.href }}" class="{{ cls }}">{{ l.label }} <span aria-hidden="true">→</span></a>
+{% elif l.pdf %}
+<a href="{{ l.href }}" class="{{ cls }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">(terbuka di tab baru)</span></a>
+{% else %}
+<a href="{{ l.href }}" class="{{ cls }}" target="_blank" rel="noopener noreferrer">{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">(terbuka di tab baru)</span></a>
+{% endif %}
+{% endmacro %}
+
+{# Ikon teknologi lokal (static/icons/*.svg, warna Mocha lewat CSS mask) atau huruf awal. #}
+{% macro icon(name, mono=None) %}
+{% if name %}<span class="ico" style="--ico: url('{{ url_for('static', filename='icons/' ~ name ~ '.svg') }}')" aria-hidden="true"></span>{% else %}<span class="ico ico--mono" aria-hidden="true">{{ mono }}</span>{% endif %}
+{% endmacro %}
+
+{# Foto yang bisa diperbesar. Tanpa JavaScript, tautannya membuka gambar penuh di tab yang sama.
+   group = nama galeri; foto dengan group sama bisa dinavigasi di lightbox. #}
+{% macro media(ph, group, eager=False, sizes="(min-width: 64rem) 28rem, 90vw") %}
+<a class="media media--{{ ph.fit }}" href="{{ url_for('static', filename=ph.src) }}"
+   data-lightbox="{{ group }}" data-caption="{{ ph.caption }}" aria-label="Perbesar foto: {{ ph.caption }}">
+  <img src="{{ url_for('static', filename=ph.thumb) }}" alt="{{ ph.alt }}"
+       {% if ph.w %}width="{{ ph.w }}" height="{{ ph.h }}" {% endif %}sizes="{{ sizes }}"
+       {% if ph.focus or ph.ratio %}style="{% if ph.focus %}object-position: {{ ph.focus }}; {% endif %}{% if ph.ratio %}aspect-ratio: {{ ph.ratio }}{% endif %}" {% endif %}loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
+  <span class="media__zoom" aria-hidden="true">+</span>
+</a>
+{% endmacro %}

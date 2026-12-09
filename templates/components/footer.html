@@ -1,0 +1,30 @@
+{% from "components/macros.html" import contact_link %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">{{ profile.given_name }} <em>{{ profile.family_name }}</em></p>
+      <p class="footer-desc">{{ profile.role }}, {{ profile.institution_short }}.</p>
+    </div>
+
+    <nav class="footer-pages" aria-label="Navigasi footer">
+      <p class="label">Halaman</p>
+      <ul>
+        {% for item in nav %}
+        <li><a href="{{ url_for(item.endpoint) }}" class="link-line">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="footer-contact">
+      <p class="label">Kontak dan profil</p>
+      <ul>
+        {% for c in contacts %}
+        <li>{{ contact_link(c) }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <p class="wrap label">© {{ year }} {{ profile.name }}</p>
+  </div>
+</footer>

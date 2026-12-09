@@ -1,0 +1,266 @@
+{
+  "organization/hmps-anggota-divisi": {
+    "w": 732,
+    "h": 900,
+    "fw": 1080,
+    "fh": 1327
+  },
+  "organization/hmps-dekraf-tim": {
+    "w": 719,
+    "h": 900,
+    "fw": 1079,
+    "fh": 1350
+  },
+  "organization/hmps-qris-umkm": {
+    "w": 675,
+    "h": 900,
+    "fw": 960,
+    "fh": 1280
+  },
+  "organization/hmps-open-po-pbak-kit": {
+    "w": 435,
+    "h": 900,
+    "fw": 772,
+    "fh": 1598
+  },
+  "organization/osis-kegiatan-1": {
+    "w": 745,
+    "h": 419,
+    "fw": 745,
+    "fh": 419
+  },
+  "organization/osis-kegiatan-2": {
+    "w": 603,
+    "h": 477,
+    "fw": 603,
+    "fh": 477
+  },
+  "projects/phishing-metrik-evaluasi": {
+    "w": 900,
+    "h": 494,
+    "fw": 1038,
+    "fh": 570
+  },
+  "projects/study-focus-aplikasi": {
+    "w": 594,
+    "h": 344,
+    "fw": 594,
+    "fh": 344
+  },
+  "projects/clickbait-detector-web": {
+    "w": 900,
+    "h": 453,
+    "fw": 1366,
+    "fh": 688
+  },
+  "projects/sweetbakery-beranda": {
+    "w": 900,
+    "h": 455,
+    "fw": 1366,
+    "fh": 691
+  },
+  "projects/smart-home-rangkaian": {
+    "w": 900,
+    "h": 533,
+    "fw": 1536,
+    "fh": 910
+  },
+  "projects/smart-home-prototype-sensor": {
+    "w": 900,
+    "h": 507,
+    "fw": 1600,
+    "fh": 901
+  },
+  "projects/smart-home-prototype-servo": {
+    "w": 900,
+    "h": 507,
+    "fw": 1600,
+    "fh": 901
+  },
+  "projects/she-period-splash": {
+    "w": 405,
+    "h": 900,
+    "fw": 720,
+    "fh": 1600
+  },
+  "projects/she-period-kalender": {
+    "w": 405,
+    "h": 900,
+    "fw": 720,
+    "fh": 1600
+  },
+  "projects/smakdar-net-dokumentasi": {
+    "w": 485,
+    "h": 326,
+    "fw": 485,
+    "fh": 326
+  },
+  "publications/ijobb-insulin-b28": {
+    "w": 900,
+    "h": 396,
+    "fw": 1195,
+    "fh": 526
+  },
+  "publications/klin-laundry-uiux": {
+    "w": 900,
+    "h": 452,
+    "fw": 1278,
+    "fh": 642
+  },
+  "achievements/oase-2026-tim": {
+    "w": 900,
+    "h": 600,
+    "fw": 1280,
+    "fh": 853
+  },
+  "achievements/oase-2026-medali": {
+    "w": 640,
+    "h": 480,
+    "fw": 720,
+    "fh": 1280
+  },
+  "achievements/ki-ptkin-2025-medali": {
+    "w": 720,
+    "h": 540,
+    "fw": 722,
+    "fh": 1280
+  },
+  "achievements/ki-ptkin-2025-tim": {
+    "w": 900,
+    "h": 508,
+    "fw": 1379,
+    "fh": 778
+  },
+  "achievements/nyso-perak-bahasa-indonesia": {
+    "w": 401,
+    "h": 566,
+    "fw": 401,
+    "fh": 566
+  },
+  "achievements/nyso-perunggu-matematika": {
+    "w": 401,
+    "h": 567,
+    "fw": 401,
+    "fh": 567
+  },
+  "achievements/nyso-perunggu-bahasa-inggris": {
+    "w": 395,
+    "h": 568,
+    "fw": 395,
+    "fh": 568
+  },
+  "achievements/asisten-praktikum-fisika": {
+    "w": 900,
+    "h": 507,
+    "fw": 1156,
+    "fh": 651
+  },
+  "achievements/bnsp-public-speaking": {
+    "w": 367,
+    "h": 516,
+    "fw": 367,
+    "fh": 516
+  },
+  "achievements/bnsp-daftar-unit": {
+    "w": 421,
+    "h": 596,
+    "fw": 421,
+    "fh": 596
+  },
+  "achievements/ukk-tkj-2023": {
+    "w": 394,
+    "h": 547,
+    "fw": 394,
+    "fh": 547
+  },
+  "achievements/toefl-prediction": {
+    "w": 900,
+    "h": 655,
+    "fw": 1113,
+    "fh": 810
+  },
+  "achievements/toefl-itp": {
+    "w": 397,
+    "h": 545,
+    "fw": 397,
+    "fh": 545
+  },
+  "certificates/dicoding-java": {
+    "w": 651,
+    "h": 461,
+    "fw": 651,
+    "fh": 461
+  },
+  "certificates/idn-dart-dasar": {
+    "w": 667,
+    "h": 517,
+    "fw": 667,
+    "fh": 517
+  },
+  "certificates/dicoding-solid": {
+    "w": 651,
+    "h": 460,
+    "fw": 651,
+    "fh": 460
+  },
+  "certificates/idn-cyber-security": {
+    "w": 649,
+    "h": 504,
+    "fw": 649,
+    "fh": 504
+  },
+  "certificates/idn-linux": {
+    "w": 653,
+    "h": 504,
+    "fw": 653,
+    "fh": 504
+  },
+  "certificates/idn-cisco": {
+    "w": 656,
+    "h": 518,
+    "fw": 656,
+    "fh": 518
+  },
+  "certificates/idn-jaringan-komputer": {
+    "w": 654,
+    "h": 515,
+    "fw": 654,
+    "fh": 515
+  },
+  "certificates/idn-mikrotik": {
+    "w": 656,
+    "h": 517,
+    "fw": 656,
+    "fh": 517
+  },
+  "certificates/upsi-conference-2026": {
+    "w": 900,
+    "h": 636,
+    "fw": 1375,
+    "fh": 972
+  },
+  "achievements/oase-2026-sertifikat": {
+    "w": 900,
+    "h": 635,
+    "fw": 1770,
+    "fh": 1248
+  },
+  "achievements/oase-2026-penyerahan": {
+    "w": 900,
+    "h": 600,
+    "fw": 1280,
+    "fh": 853
+  },
+  "projects/hajicare-smartband": {
+    "w": 900,
+    "h": 675,
+    "fw": 1280,
+    "fh": 1143
+  },
+  "achievements/wushu-2019-piagam": {
+    "w": 900,
+    "h": 654,
+    "fw": 1770,
+    "fh": 1287
+  }
+}

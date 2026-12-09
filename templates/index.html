@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "components/portrait.html" import portrait with context %}
+{% block content %}
+
+  {# 1. Hero #}
+  <section class="wrap hero">
+    <div class="hero__grid">
+      <div class="hero__text" data-enter>
+        <p class="label">Informatika · {{ profile.institution_short }}</p>
+        <h1 class="h-display hero__name">
+          {{ profile.given_name }}<br>
+          <em class="mk mk--rose mk--name">{{ profile.family_name }}</em>
+        </h1>
+        <p class="lead hero__lead">{{ profile.hero_lead | mark_words(profile.hero_marks) }}</p>
+        <div class="actions">
+          <a href="{{ url_for('projects') }}" class="btn">Lihat Proyek <span aria-hidden="true">→</span></a>
+          <a href="{{ url_for('contact') }}" class="link-line">Hubungi Saya <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero__portrait" data-enter>
+        {{ portrait("hero", eager=True) }}
+      </div>
+    </div>
+  </section>
+
+  {# 2. Selected Expertise: pita pelan, bisa dijeda #}
+  <section class="ticker" aria-label="Selected Expertise" data-ticker>
+    <div class="wrap ticker__inner">
+      <div class="ticker__viewport">
+        <div class="ticker__track">
+          <ul class="ticker__group">
+            {% for item in expertise %}<li class="ticker__item">{{ item }}</li>{% endfor %}
+          </ul>
+          <ul class="ticker__group" aria-hidden="true">
+            {% for item in expertise %}<li class="ticker__item">{{ item }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="ticker__toggle label" aria-pressed="false" data-ticker-toggle>
+        <span data-ticker-label>Jeda</span><span class="sr-only"> animasi pita bidang</span>
+      </button>
+    </div>
+  </section>
+
+  {# 3. Selected Projects #}
+  <section id="karya" class="wrap section" aria-labelledby="karya-judul">
+    <p class="label label--swatch sw-sage">§ 01 · Projects</p>
+    <h2 id="karya-judul" class="h-section section__title">Selected Projects</h2>
+
+    <ol class="project-list">
+      {% for project in projects %}
+      <li class="project-row c-{{ project.color }}">
+        <article class="project-row__inner" data-reveal style="--i: {{ loop.index0 }}">
+          <p class="label project-row__num">{{ '%02d' % loop.index }}</p>
+          <div class="project-row__main">
+            <h3 class="project-row__name">
+              <a href="{{ url_for('projects') }}#{{ project.slug }}" class="project-row__link">{{ project.short_name }}</a>
+            </h3>
+            <p class="project-row__summary">{{ project.summary }}</p>
+          </div>
+          <p class="label project-row__meta">
+            {{ project.category }}
+            {% if project.status %}<span class="project-row__tech">{{ project.status }}</span>{% endif %}
+          </p>
+          <p class="label project-row__cta" aria-hidden="true">Detail <span class="arrow">→</span></p>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="section__more"><a href="{{ url_for('projects') }}" class="link-line">Lihat semua proyek <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  {# 4. Research Highlight #}
+  <section class="wrap section" aria-labelledby="riset-judul">
+    <p class="label label--swatch sw-blue">§ 02 · Research</p>
+    <h2 id="riset-judul" class="h-section section__title">Research Highlight</h2>
+    <div class="feature" data-reveal>
+      <div class="feature__main">
+        <p class="label">Published · {{ research.venue }}</p>
+        <h3 class="feature__title">{{ research.title }}</h3>
+        <p class="feature__text">{{ research.summary }}</p>
+      </div>
+      <div class="feature__side">
+        <p class="label">{{ research.issue }}</p>
+        <div class="feature__actions">
+          {% for l in research.links %}
+          <a href="{{ l.href }}" class="btn" target="_blank" rel="noopener noreferrer">{{ l.label }} <span aria-hidden="true">↗</span><span class="sr-only">(terbuka di tab baru)</span></a>
+          {% endfor %}
+          <a href="{{ url_for('research') }}" class="link-line">Semua riset <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# 5. Achievement Highlight: ringkas #}
+  <section class="wrap section" aria-labelledby="sorotan-judul">
+    <p class="label label--swatch sw-gold">§ 03 · Achievements</p>
+    <h2 id="sorotan-judul" class="h-section section__title">Achievement Highlight</h2>
+    <ol class="award-list">
+      {% for a in highlights %}
+      {% set parts = a.rank.split(' ') %}
+      <li class="award c-{{ a.color }}" data-reveal style="--i: {{ loop.index0 }}">
+        <p class="award__rank">{{ parts[:-1] | join(' ') }} <em class="mk mk--{{ a.color }}">{{ parts[-1] }}</em></p>
+        <div class="award__body">
+          <h3 class="award__event">{{ a.event }} {{ a.year }}</h3>
+          <p class="label">{{ a.category }}</p>
+          {% if loop.first %}<p class="award__text">Inovasi yang diajukan: HajiCare.</p>{% endif %}
+        </div>
+        <a href="{{ url_for('achievements') }}#{{ a.id }}" class="link-line award__link">Lihat dokumentasi <span aria-hidden="true">→</span></a>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="section__more"><a href="{{ url_for('achievements') }}" class="link-line">Semua pencapaian <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  {# 6. Cara pandang: teks dan penanda warna diatur di data/profile.py #}
+  <section class="wrap section section--statement" aria-labelledby="belajar-judul">
+    <h2 id="belajar-judul" class="sr-only">The way I see things</h2>
+    <div data-reveal>
+      <p class="label label--swatch sw-rose">§ 04 · The way I see things</p>
+      <p class="statement" lang="en">{{ profile.learning_statement | mark_words(profile.learning_marks) }}</p>
+      <div class="actions">
+        <a href="{{ url_for('about') }}" class="btn">Baca cerita lengkapnya <span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('contact') }}" class="link-line">Hubungi saya</a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="{{ url_for('index') }}" class="brand" aria-label="{{ profile.name }}, ke beranda">
+      {{ profile.given_name }} <em>{{ profile.family_name }}</em>
+    </a>
+
+    <button type="button" class="menu-btn label" aria-expanded="false" aria-controls="menu-situs" data-menu-button>
+      <span data-menu-label>Menu</span>
+    </button>
+
+    <nav id="menu-situs" class="site-nav" aria-label="Navigasi utama" data-open="false">
+      <ul class="wrap nav-list">
+        {% for item in nav %}
+        <li>
+          <a href="{{ url_for(item.endpoint) }}" class="nav-link"{% if current_endpoint == item.endpoint %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import data_link, media %}
+{% block title %}Achievements · {{ site.title }}{% endblock %}
+{% block description %}Arsip pencapaian Humaida Athifah: kompetisi, sertifikasi, kemampuan bahasa, kursus, dan dokumentasinya yang bisa dibuka langsung.{% endblock %}
+{% block content %}
+
+  <section class="wrap page-head">
+    <div class="page-head__grid" data-enter>
+      <p class="label label--swatch sw-gold page-head__label">Achievements</p>
+      <h1 class="page-head__title">Arsip <em class="mk mk--gold mk--name">pencapaian</em>, lengkap dengan buktinya.</h1>
+      <p class="lead page-head__lead">Klik foto atau sertifikat untuk memperbesarnya. Data pribadi seperti NISN, nomor mahasiswa, dan tanggal lahir sudah disamarkan.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Loncat ke kelompok">
+      {% for key, title, items in grouped %}<a href="#grup-{{ key }}" class="link-line">{{ title }}</a>{% endfor %}
+      <a href="#grup-courses" class="link-line">Courses &amp; Conferences</a>
+    </nav>
+
+    {% for key, title, items in grouped %}
+    <section class="group" id="grup-{{ key }}" aria-labelledby="judul-{{ key }}">
+      <header class="group__head">
+        <p class="label label--swatch sw-{{ ['gold','sage','blue','rose'][loop.index0 % 4] }}">§ {{ '%02d' % loop.index }}</p>
+        <h2 id="judul-{{ key }}" class="h-section">{{ title }}</h2>
+      </header>
+      <ol class="achv-list">
+        {% for a in items %}
+        <li class="achv c-{{ a.color }}" id="{{ a.id }}">
+          <article class="achv__grid{% if not a.rank and not a.year %} achv__grid--plain{% endif %}" data-reveal>
+            <div class="achv__head">
+              {% if a.rank %}<p class="achv__rank"><span class="mk mk--{{ a.color }}">{{ a.rank }}</span></p>{% endif %}
+              {% if a.year %}<p class="label">{{ a.year }}</p>{% endif %}
+            </div>
+            <div class="achv__body">
+              <h3 class="achv__event">{{ a.event }}</h3>
+              {% if a.category %}<p class="label">{{ a.category }}</p>{% endif %}
+              {% if a.organizer %}<p class="achv__organizer">{{ a.organizer }}</p>{% endif %}
+              {% if a.details %}
+              <ul class="achv__details">{% for d in a.details %}<li>{{ d }}</li>{% endfor %}</ul>
+              {% endif %}
+              {% if a.description %}<p class="achv__text">{{ a.description }}</p>{% endif %}
+              {% if a.links %}<p class="achv__links">{% for l in a.links %}{{ data_link(l) }}{% endfor %}</p>{% endif %}
+            </div>
+            {% if a.photos %}
+            <div class="achv__media gallery gallery--{{ a.photos | length }}">
+              {% for ph in a.photos %}{{ media(ph, a.id, sizes="(min-width: 64rem) 20rem, 90vw") }}{% endfor %}
+            </div>
+            {% endif %}
+          </article>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+
+    <section class="group" id="grup-courses" aria-labelledby="judul-courses">
+      <header class="group__head">
+        <p class="label label--swatch sw-blue">§ {{ '%02d' % (grouped | length + 1) }}</p>
+        <h2 id="judul-courses" class="h-section">Courses &amp; Conferences</h2>
+        <p class="research-section__intro">Sertifikat kursus dari Dicoding dan ID-Networkers, serta konferensi internasional yang saya ikuti sebagai peserta.</p>
+      </header>
+      <ul class="certs">
+        {% for c in certificates %}
+        <li class="cert" data-reveal style="--i: {{ loop.index0 % 3 }}">
+          {{ media(c.photo, 'sertifikat', sizes="(min-width: 64rem) 22rem, 90vw") }}
+          <h3 class="cert__title">{{ c.title }}</h3>
+          <p class="label">{{ c.issuer }}{% if c.date %} · {{ c.date }}{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+{% endblock %}

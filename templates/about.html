@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "components/portrait.html" import portrait with context %}
+{% from "components/macros.html" import contact_link, data_link, icon, media %}
+{% block title %}About · {{ site.title }}{% endblock %}
+{% block description %}Humaida Athifah, mahasiswa Informatika UIN Sultan Maulana Hasanuddin Banten: perjalanan, bidang yang didalami, pendidikan, skill, dan pengalaman organisasi.{% endblock %}
+{% block content %}
+
+  <section class="wrap about-head">
+    <div class="about-head__grid" data-enter>
+      <p class="label label--swatch sw-rose about-head__label">About</p>
+      <h1 class="about-head__title">Mengeksplorasi hubungan antara <em class="mk mk--rose mk--name">riset</em> dan teknologi.</h1>
+    </div>
+  </section>
+
+  <div class="wrap about-layout">
+    <aside class="about-aside">
+      <div class="about-aside__sticky">
+        <div class="about-aside__portrait">{{ portrait("side", eager=True) }}</div>
+        <ul class="about-aside__links">
+          {% for c in contacts %}
+          <li>{{ contact_link(c) }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+
+    <div class="about-main">
+      <div class="about-story">
+        {% for paragraph in profile.story %}
+        <p class="{{ 'lead' if loop.first else 'about-story__more' }}">{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+
+      {# § 01 What I Explore #}
+      <section class="about-section" aria-labelledby="dalami-judul">
+        <p class="label label--swatch sw-blue">§ 01</p>
+        <h2 id="dalami-judul" class="h-section about-section__title">What I Explore</h2>
+        <ol class="entry-list">
+          {% for item in interests %}
+          <li class="entry">
+            <span class="label entry__tag">{{ '%02d' % loop.index }}</span>
+            <div>
+              <h3 class="entry__title">{{ item.title }}</h3>
+              <p class="entry__body">{{ item.body }}</p>
+              {% if item.links %}
+              <p class="entry__links">
+                {% for l in item.links %}{{ data_link(l) }}{% endfor %}
+              </p>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      {# § 02 Education #}
+      <section class="about-section" aria-labelledby="pendidikan-judul">
+        <p class="label label--swatch sw-gold">§ 02</p>
+        <h2 id="pendidikan-judul" class="h-section about-section__title">Education</h2>
+        <ol class="entry-list">
+          {% for e in education %}
+          <li class="entry entry--period">
+            <span class="label entry__tag entry__tag--period">{{ e.period }}</span>
+            <div>
+              <p class="entry__big">{{ e.title }}</p>
+              {% if e.line1 %}<p class="entry__line">{{ e.line1 }}</p>{% endif %}
+              {% if e.line2 %}<p class="entry__line">{{ e.line2 }}</p>{% endif %}
+              {% if e.note %}<p class="entry__body">{{ e.note }}</p>{% endif %}
+              {% if loop.first %}
+              <p class="label entry__meta">{% if e.semester %}Semester {{ e.semester }}{% else %}Mahasiswa aktif{% endif %}</p>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      {# § 03 Skills #}
+      <section class="about-section" aria-labelledby="skill-judul">
+        <p class="label label--swatch sw-sage">§ 03</p>
+        <h2 id="skill-judul" class="h-section about-section__title">Skills &amp; Technical Experience</h2>
+        <p class="about-section__intro">Dikelompokkan menurut bidangnya, tanpa angka atau persentase kemampuan.</p>
+        <div class="skills">
+          {% for group in skill_groups %}
+          <div class="skill-group mkc-{{ group.color }}">
+            <h3 class="skill-group__level">{{ group.title }}</h3>
+            <ul class="skill-group__items">
+              {% for item in group['items'] %}
+              <li class="skill">{{ icon(item.icon, item.mono) }}<span>{{ item.name }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      {# § 04 Organization & Experience #}
+      <section class="about-section" aria-labelledby="organisasi-judul">
+        <p class="label label--swatch sw-rose">§ 04</p>
+        <h2 id="organisasi-judul" class="h-section about-section__title">Organization &amp; Experience</h2>
+        {% for entry in experience %}
+        {% set group = 'org-' ~ loop.index %}
+        <article class="org c-{{ entry.color }}">
+          <header class="org__head">
+            <p class="label org__period">{{ entry.period }}</p>
+            <h3 class="org__name">{{ entry.organization }}</h3>
+            <p class="org__role"><span class="mk mk--{{ entry.color }}">{{ entry.role }}</span></p>
+          </header>
+          <p class="org__summary">{{ entry.summary }}</p>
+          {% if entry.activities %}
+          <ul class="org__list">
+            {% for a in entry.activities %}<li>{{ a }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if entry.links %}
+          <p class="org__links">{% for l in entry.links %}{{ data_link(l) }}{% endfor %}</p>
+          {% endif %}
+          {% if entry.photos %}
+          <div class="gallery gallery--{{ entry.photos | length }}">
+            {% for ph in entry.photos %}{{ media(ph, group, sizes="(min-width: 64rem) 22rem, 90vw") }}{% endfor %}
+          </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+
+      <div class="about-end actions">
+        <a href="{{ url_for('projects') }}" class="btn">Lihat proyek <span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('contact') }}" class="link-line">Hubungi saya</a>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
